@@ -1,0 +1,6 @@
+-e .
+-e ./nfb
+requests
+pylsl>=1.17
+mne
+numpy>=1.26.2,<2

@@ -1,0 +1,6 @@
+-r requirements.txt
+fastapi<0.116
+uvicorn
+scikit-learn==1.5.2
+stockwell
+nest_asyncio
