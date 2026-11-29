@@ -66,6 +66,38 @@ In the first line ``PredictionRESTReq`` is where pyOpenNFT will send GET request
 For an implementation of a prediction server, including training code, refer to [this](https://github.com/OpenNFT/EEG-fMRI-NFT) repository 
 
 ---
+## EEG-fMRI neurofeedback with NFB
+
+The repository includes [NFB Lab](https://github.com/bioelectric-interfaces/nfb)
+as the `nfb/` git submodule (EEG acquisition and signal processing, LSL
+output; a fork with the integration patches) and the EEG-based prediction
+server (`prediction_server/`, from
+[EEG-fMRI-NFT](https://github.com/OpenNFT/EEG-fMRI-NFT)). The launcher starts
+the whole chain with one command: prediction server, NFB, pyOpenNFT GUI and,
+in online mode, a scanner simulator that copies DICOM volumes once per TR.
+
+1. Clone with the submodule (or run `git submodule update --init` in an
+   existing clone):
+   ```bash
+   git clone --recurse-submodules -b eeg_opennft https://github.com/OpenNFT/pyOpenNFT.git
+   ```
+2. Install the dependencies (Python 3.11):
+   ```bash
+   pip install -r requirements-server.txt
+   ```
+3. Put the input data into `data/` (see [data/README.md](data/README.md)).
+4. Run:
+   ```bash
+   python launcher/run.py            # mode from launcher/config.yaml
+   python launcher/run.py --mode offline
+   ```
+
+Paths, EEG source, server address and GUI behaviour are set in
+`launcher/config.yaml`; results are written to `output/`. With
+`paths.eeg_file: null` NFB generates synthetic EEG, so the chain runs without
+an EEG recording.
+
+---
 ## Citation
 
 ```bibtex

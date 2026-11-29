@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 from PyQt6 import QtWidgets, QtCore, uic
 
 import numpy as np
@@ -264,7 +264,7 @@ class RTQAWindow(QtWidgets.QWidget):
 
             self.stackedWidgetOptions.setCurrentIndex(0)
 
-            names = ['СNR ']
+            names = ['CNR ']
             pens = [cons.PLOT_PEN_COLORS[6]]
             sz = self.nr_rois
             for i in range(sz):
@@ -537,7 +537,7 @@ class RTQAWindow(QtWidgets.QWidget):
                     data = np.append(data, self.output["varCond"][checked_boxes_ind, 0:n], axis=0)
                     self.draw_stat_values(self.init, plotitem, data, color, style)
 
-                    names = ['СNR ']
+                    names = ['CNR ']
                     pens = [cons.PLOT_PEN_COLORS[6]]
                     for i in range(self.nr_rois):
                         if i == sz - 1:

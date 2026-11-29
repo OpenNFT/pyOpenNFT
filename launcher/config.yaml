@@ -1,0 +1,27 @@
+paths:
+  data: ../data/NF_PSC_cont_155
+  output: ../output
+  # BrainVision EEG recording (.vhdr); null uses the built-in NFB generator
+  eeg_file: null
+  # started automatically by run.py; null disables the EEG-based predictions
+  server_repo: ../prediction_server
+
+mode: online
+protocol_ini:
+  online: ${paths.data}/protocols/NF_PSC_cont_155_online_eegfmri.ini
+  offline: ${paths.data}/protocols/NF_PSC_cont_155_eegfmri.ini
+
+nfb_config: nfb_eegfmri.xml
+nfb_stream: EEG_Stream
+
+server:
+  # bind address; 0.0.0.0 makes the server reachable from other machines
+  # (use it when the server runs on a dedicated computer)
+  host: 0.0.0.0
+  port: 8000
+
+startup_timeout: 90
+
+gui:
+  autostart: true
+  autoclose: true

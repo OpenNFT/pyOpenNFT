@@ -1,0 +1,4 @@
+[submodule "nfb"]
+	path = nfb
+	url = https://github.com/mywaterrising/nfb.git
+	branch = eeg_opennft
