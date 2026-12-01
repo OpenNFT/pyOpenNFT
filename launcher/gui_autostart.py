@@ -1,6 +1,8 @@
 import argparse
 import multiprocessing as mp
+import signal
 import sys
+import traceback
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -28,6 +30,13 @@ def main():
 
     w = gui.OpenNFTManager()
     w.choose_set_file(str(args.ini.resolve()))
+
+    # close the window on SIGTERM/SIGINT
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(sig, lambda *_: w.close())
+    wake = QTimer(w)
+    wake.timeout.connect(lambda: None)
+    wake.start(200)
     if args.autostart:
         def close_when_done():
             if w.exchange_data is not None and w.exchange_data['is_stopped']:
@@ -38,8 +47,13 @@ def main():
         done_timer.timeout.connect(close_when_done)
 
         def setup_and_start():
-            w.setup()
-            w.start()
+            try:
+                w.setup()
+                w.start()
+            except Exception:
+                traceback.print_exc()
+                app.exit(1)
+                return
             if args.autoclose:
                 done_timer.start(500)
         QTimer.singleShot(1000, setup_and_start)

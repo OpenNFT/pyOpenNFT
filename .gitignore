@@ -125,7 +125,3 @@ cython_debug/
 /check_python_matlab/
 /tests/data/
 
-# EEG-fMRI launcher: local input data and run results
-output/
-data/*
-!data/README.md

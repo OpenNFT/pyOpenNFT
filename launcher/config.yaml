@@ -1,27 +1,36 @@
 paths:
-  data: ../data/NF_PSC_cont_155
-  output: ../output
-  # BrainVision EEG recording (.vhdr); null uses the built-in NFB generator
-  eeg_file: null
-  # started automatically by run.py; null disables the EEG-based predictions
+  # data folder with fmri/ and eeg/, as in the demo data
+  data: null
+
+  # where the run folders (<date>_<mode>) are created; null means <data>/output
+  output: null
+
+  # BrainVision EEG recording (.vhdr), relative to the data folder; null uses the built-in NFB generator
+  eeg_file: eeg/sub-xp101_task-eegfmriNF_eeg_pp.vhdr
+
+  # online mode with a real scanner: the folder the scanner exports the volumes into;
+  # null starts the scanner simulator, which copies fmri/dicom into fmri/watch, one volume per TR
+  watch: null
+
+  # prediction server folder; run.py starts the server from it.
+  # null starts no server, so there are no EEG predictions unless a server runs elsewhere
   server_repo: ../prediction_server
 
 mode: online
-protocol_ini:
-  online: ${paths.data}/protocols/NF_PSC_cont_155_online_eegfmri.ini
-  offline: ${paths.data}/protocols/NF_PSC_cont_155_eegfmri.ini
 
 nfb_config: nfb_eegfmri.xml
 nfb_stream: EEG_Stream
 
 server:
-  # bind address; 0.0.0.0 makes the server reachable from other machines
-  # (use it when the server runs on a dedicated computer)
+  # 0.0.0.0 accepts connections from other computers
   host: 0.0.0.0
   port: 8000
 
 startup_timeout: 90
 
 gui:
-  autostart: true
-  autoclose: true
+  # press Setup and Start in pyOpenNFT automatically
+  autostart: false
+
+  # close pyOpenNFT when the run is finished (with autostart only)
+  autoclose: false

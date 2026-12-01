@@ -18,6 +18,7 @@ def main():
     parser.add_argument('--src', type=Path, required=True, help='folder with *.dcm files')
     parser.add_argument('--clean', action='store_true', help='remove old *.dcm from the watch folder first')
     parser.add_argument('--tr', type=float, help='TR in ms, default is taken from the ini file')
+    parser.add_argument('--log', type=Path, help='delivery log')
     args = parser.parse_args()
 
     ini = read_ini(args.ini)
@@ -38,7 +39,7 @@ def main():
     staging = watch.parent / f'.{watch.name}_staging'
     staging.mkdir(exist_ok=True)
 
-    log_path = watch.parent / 'scanner_sim_log.csv'
+    log_path = args.log or watch.parent / 'scanner_sim_log.csv'
     print(f'{len(files)} volumes -> {watch}, TR {tr * 1000:g} ms')
     with open(log_path, 'w', encoding='utf-8') as log:
         log.write('volume,file,time\n')
