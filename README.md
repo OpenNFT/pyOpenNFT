@@ -4,7 +4,7 @@ This repo contains the code of our MICCAI 2025 paper: **"pyOpenNFT: an open-sour
 
 Ekaterina Antipushina, Nikita Davydov, Riccardo De Feo, Evgeny Prilepin, Artem Nikonorov, Yury Koush
 
-Skoltech, Samara University
+Center for Bio- and Medical Technologies, Samara University
 
 📄 [Paper](https://doi.org/10.1007/978-3-032-05162-2_55) | 🖥️ [Project page](http://opennft.org/)
 
