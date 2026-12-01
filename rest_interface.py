@@ -32,8 +32,7 @@ class RestWorker(QThread):
             self.finished.emit(None)
 
     def _log_failure(self, reason):
-        # a new worker is spawned per request, so log the first failure
-        # and then every 20th one only
+        # one worker per request: log the first failure and every 20th after it
         RestWorker._failures += 1
         if RestWorker._failures == 1 or RestWorker._failures % 20 == 0:
             logger.warning('REST request to {} failed ({})', self.url, reason)

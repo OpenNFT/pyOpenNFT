@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 from PyQt6 import QtWidgets, QtCore, uic
 
 import numpy as np

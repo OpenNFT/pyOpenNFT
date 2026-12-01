@@ -1,6 +1,6 @@
 # EEG-fMRI prediction server
 
-Vendored from [OpenNFT/EEG-fMRI-NFT](https://github.com/OpenNFT/EEG-fMRI-NFT)
+Copied from [OpenNFT/EEG-fMRI-NFT](https://github.com/OpenNFT/EEG-fMRI-NFT)
 (see `LICENSE` and `README.upstream.md`). A FastAPI server that receives
 processed EEG data from an LSL stream in real time and returns fMRI
 neurofeedback predictions on request using a scikit-learn estimator.
@@ -44,9 +44,8 @@ The server can run on a different computer than the rest of the chain:
 - `GET /get_prediction_time` - wall time of a single inference call
 - `PUT /set_stream_name` - switch the LSL stream to listen to
 
-Predictions are computed in a background thread and served from a cache, and
-the endpoints are plain `def` (executed in the thread pool), so request
-handling does not block the event loop.
+A background thread computes a new prediction every 0.5 s, and
+`/get_prediction` returns the latest one.
 
 ## Configuration
 
@@ -60,11 +59,9 @@ The settings specific to your model live in the `model` directory:
 - `model/stream_name.txt` - LSL stream name to listen to (e.g. `EEG_Stream`,
   the outlet stream of the NFB signal processing)
 
-The EEG signal must be in **microvolts**: the estimator was trained on EEG
-data in µV, while MNE reads BrainVision `.vhdr` files in volts. The pipeline
-scales the data accordingly when streaming a file, and the built-in NFB
-generator (`paths.eeg_file: null` in the launcher config) simulates EEG in
-µV as well.
+The EEG signal must be in **microvolts**, as in training. NFB converts
+BrainVision `.vhdr` recordings to µV when it streams them, and its built-in
+generator (`paths.eeg_file: null` in the launcher config) simulates EEG in µV.
 
 ## Training
 

@@ -69,12 +69,13 @@ For an implementation of a prediction server, including training code, refer to 
 ## EEG-fMRI neurofeedback with NFB
 
 The repository includes [NFB Lab](https://github.com/bioelectric-interfaces/nfb)
-as the `nfb/` git submodule (EEG acquisition and signal processing, LSL
-output; a fork with the integration patches) and the EEG-based prediction
-server (`prediction_server/`, from
+(EEG acquisition and signal processing) as the `nfb/` git submodule and the
+EEG-based prediction server (`prediction_server/`, from
 [EEG-fMRI-NFT](https://github.com/OpenNFT/EEG-fMRI-NFT)). The launcher starts
 the whole chain with one command: prediction server, NFB, pyOpenNFT GUI and,
-in online mode, a scanner simulator that copies DICOM volumes once per TR.
+in online mode, a scanner simulator that copies the DICOM volumes from
+`fmri/dicom/` into `fmri/watch/` of the data folder, one per TR. The copies are
+removed when the run ends.
 
 1. Clone with the submodule (or run `git submodule update --init` in an
    existing clone):
@@ -85,17 +86,52 @@ in online mode, a scanner simulator that copies DICOM volumes once per TR.
    ```bash
    pip install -r requirements-server.txt
    ```
-3. Put the input data into `data/` (see [data/README.md](data/README.md)).
-4. Run:
+3. Download demo data ([demo_data.zip](LINK)). It has one
+   folder per OpenNFT demo protocol, each with an EEG
+   recording and a reference run in `output/`. Its `README.md` lists the
+   protocols and their sources.
+4. Run demo protocol:
    ```bash
-   python launcher/run.py            # mode from launcher/config.yaml
-   python launcher/run.py --mode offline
+   python launcher/run.py /path/to/demo_data/NF_PSC_cont_155_demo
    ```
+   Other folders run the same way; the launcher takes the protocol from the
+   folder's `fmri/protocols/`.
+5.  In the pyOpenNFT window with the protocol loaded – press **Setup**, then **Start**: the scanner simulator starts to deliver the volumes. When the run is finished,close the pyOpenNFT window; the launcher stops NFB and the server and prints the run folder.
 
-Paths, EEG source, server address and GUI behaviour are set in
-`launcher/config.yaml`; results are written to `output/`. With
-`paths.eeg_file: null` NFB generates synthetic EEG, so the chain runs without
-an EEG recording.
+The EEG source, output location, server address and GUI behaviour are set in
+`launcher/config.yaml`. With `paths.eeg_file: null` NFB generates synthetic EEG
+instead of replaying the recording. With `gui.autostart: true` the run starts
+without pressing the buttons, and `gui.autoclose: true` closes the pyOpenNFT
+window when it ends.
+
+Every run gets its own folder in `output/` of the demo folder:
+
+```
+NF_PSC_cont_155_demo/output/2026-11-30_12-52-36_online/
+├── run.ini     # the protocol as used in the run
+├── nfb.xml     # the NFB design as used in the run
+├── fmri/       # written by pyOpenNFT: NF_Data_1/, rtQA.mat, HTTP_requests_log.pickle
+│               # (the EEG predictions it received) and the scanner simulator's log
+└── eeg/        # written by NFB Lab: settings.xml, stream_info.xml, experiment_data.h5
+```
+
+### Performance estimation
+
+`launcher/estimate_performance.py` takes a run folder and writes two files
+into it:
+
+- `performance.png`: the time pyOpenNFT spent on each volume against TR, the
+  EEG prediction, the fMRI feedback value and the key numbers of the run;
+- `performance_volumes.csv`: one row per volume with the timing of each
+  processing stage, the EEG predictions received during the volume and the
+  feedback value.
+
+```bash
+python launcher/estimate_performance.py /path/to/demo_data/NF_PSC_cont_155_demo/output/2026-11-30_12-52-36_online
+```
+
+pyOpenNFT saves the EEG predictions when its window closes, so run it after
+the window is closed.
 
 ---
 ## Citation

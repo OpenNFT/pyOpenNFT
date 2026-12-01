@@ -29,8 +29,7 @@ def predict():
 
 
 def update_predictions():
-    # the endpoint serves the latest cached value, so request handling
-    # does not depend on the inference time
+    # /get_prediction returns the latest value, so its response time does not depend on inference
     global latest_prediction
     while True:
         try:
@@ -38,8 +37,7 @@ def update_predictions():
             if prediction is not None:
                 latest_prediction = prediction
         except Exception as e:
-            # transient errors (e.g. a failed large allocation under memory
-            # pressure) must not stop the prediction stream
+            # keep serving the last value if one computation fails
             print(f'prediction failed: {e!r}')
         time.sleep(PREDICTION_INTERVAL)
 
