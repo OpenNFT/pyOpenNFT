@@ -116,8 +116,14 @@ class NftSession:
 
             # Contrast and Conditions For Contrast
             if "ContrastActivation" in simulation_protocol:
-                splitted_contrast = simulation_protocol["ContrastActivation"].split("*")
-                self.pos_contrast = np.array(splitted_contrast[0::2], dtype=np.int32)
+                weights = {}
+                for term in simulation_protocol["ContrastActivation"].split(";"):
+                    weight, name = term.split("*")
+                    weights[name.strip()] = int(weight)
+                unknown = set(weights) - set(self.prot_names)
+                if unknown:
+                    raise ValueError(f"ContrastActivation names unknown conditions: {sorted(unknown)}")
+                self.pos_contrast = np.array([weights.get(name, 0) for name in self.prot_names], dtype=np.int32)
                 self.neg_contrast = -self.pos_contrast
 
         else:
