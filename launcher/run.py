@@ -110,6 +110,7 @@ def wait_for(predicate, timeout, what, procs=()):
 def check_nothing_running(stream, host, port, with_server):
     if with_server:
         with socket.socket() as s:
+            s.settimeout(2)
             if s.connect_ex((host, port)) == 0:
                 raise SystemExit(f'port {port} is busy: the prediction server is already running')
     for name in ('EEG_raw', stream):
@@ -271,6 +272,7 @@ def main():
     write_nfb_config(resolve(cfg.nfb_config), nfb_xml, eeg_file, cfg.nfb_stream)
 
     children = Children()
+    failed = False
     try:
         procs = []
         if server_repo:
@@ -311,12 +313,15 @@ def main():
 
         gui.wait()
         log(f'pyOpenNFT closed (code {gui.returncode})')
+        failed = gui.returncode != 0
     except KeyboardInterrupt:
         log('interrupted')
     finally:
         children.stop_all()
         tidy(run_dir, watch_sim, dicom)
         log(f'run folder: {run_dir}')
+    if failed:
+        raise SystemExit('pyOpenNFT exited with an error, see its messages above')
 
 
 if __name__ == '__main__':

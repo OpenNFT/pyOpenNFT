@@ -2140,8 +2140,10 @@ class OpenNFTManager(QWidget):
 
     # --------------------------------------------------------------------------
     def closeEvent(self, event):
-        pickle.dump((self.rest_requests_times, self.rest_buffer),
-                    open(os.path.join(self.config.work_dir, 'HTTP_requests_log.pickle'), 'wb'))
+        config = getattr(self, 'config', None)
+        if config is not None:
+            with open(os.path.join(config.work_dir, 'HTTP_requests_log.pickle'), 'wb') as f:
+                pickle.dump((self.rest_requests_times, self.rest_buffer), f)
 
         self.write_app_settings()
         self.ts_timer.stop()
